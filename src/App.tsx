@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
+import React from 'react'; // Explizit für die JSX-Elemente beibehalten, da der Compiler/Linter hier unterschiedliche Anforderungen hat.
 
 // --- BILD KONFIGURATION ---
 const BILDER = {
@@ -338,23 +339,57 @@ const GLOBAL_STYLES = `
   h3 { font-size: 2.5rem; margin: 0; line-height: 1; }
 `;
 
+// --- INTERFACES ZUR BEHEBUNG DER TYPENFEHLER ---
+
+interface IconProps {
+  children: React.ReactNode;
+  size?: number;
+  className?: string;
+}
+
+interface SmartImageProps {
+    id: keyof typeof BILDER;
+    alt: string;
+    className?: string;
+    style?: React.CSSProperties;
+}
+
+interface ModalProps {
+    content: string | null;
+    onClose: () => void;
+}
+
+interface PricingCardProps {
+    title: string;
+    price: string;
+    period?: string;
+    features: string[];
+    popular?: boolean;
+    link: string;
+}
+
+interface ContactProps {
+    onOpenLegal: (type: keyof typeof LEGAL_TEXTS) => void;
+}
+
+
 // --- ICONS ---
-const IconWrapper = ({ children, size = 24, className = "" }) => (
+const IconWrapper = ({ children, size = 24, className = "" }: IconProps) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle' }} className={className}>{children}</svg>
 );
-const ArrowUpRight = (p) => <IconWrapper {...p}><path d="M7 7h10v10"/><path d="M7 17 17 7"/></IconWrapper>;
-const MenuIcon = (p) => <IconWrapper {...p}><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></IconWrapper>;
-const XIcon = (p) => <IconWrapper {...p}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></IconWrapper>;
-const Dumbbell = (p) => <IconWrapper {...p}><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></IconWrapper>;
-const Activity = (p) => <IconWrapper {...p}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></IconWrapper>;
-const Zap = (p) => <IconWrapper {...p}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></IconWrapper>;
-const Instagram = (p) => <IconWrapper {...p}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></IconWrapper>;
-const Mail = (p) => <IconWrapper {...p}><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></IconWrapper>;
-const CheckCircle2 = (p) => <IconWrapper {...p}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></IconWrapper>;
-const Phone = (p) => <IconWrapper {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></IconWrapper>;
+const ArrowUpRight = (p: IconProps) => <IconWrapper {...p}><path d="M7 7h10v10"/><path d="M7 17 17 7"/></IconWrapper>;
+const MenuIcon = (p: IconProps) => <IconWrapper {...p}><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></IconWrapper>;
+const XIcon = (p: IconProps) => <IconWrapper {...p}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></IconWrapper>;
+const Dumbbell = (p: IconProps) => <IconWrapper {...p}><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></IconWrapper>;
+const Activity = (p: IconProps) => <IconWrapper {...p}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></IconWrapper>;
+const Zap = (p: IconProps) => <IconWrapper {...p}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></IconWrapper>;
+const Instagram = (p: IconProps) => <IconWrapper {...p}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></IconWrapper>;
+const Mail = (p: IconProps) => <IconWrapper {...p}><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></IconWrapper>;
+const CheckCircle2 = (p: IconProps) => <IconWrapper {...p}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></IconWrapper>;
+const Phone = (p: IconProps) => <IconWrapper {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></IconWrapper>;
 
 // --- Helper für Bilder ---
-const SmartImage = ({ id, alt, className, style }) => {
+const SmartImage = ({ id, alt, className, style }: SmartImageProps) => {
   const config = BILDER[id];
   return (
     <img 
@@ -362,16 +397,17 @@ const SmartImage = ({ id, alt, className, style }) => {
       alt={alt}
       className={className}
       style={style}
-      onError={(e) => {
-        e.target.onerror = null; 
-        e.target.src = config.fallback;
+      onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+        const target = e.target as HTMLImageElement; // Expliziter Typ-Cast
+        target.onerror = null; 
+        target.src = config.fallback;
       }}
     />
   );
 };
 
 // --- MODAL KOMPONENTE ---
-const Modal = ({ content, onClose }) => {
+const Modal = ({ content, onClose }: ModalProps) => {
   if (!content) return null;
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -546,7 +582,7 @@ const BentoGrid = () => {
   );
 };
 
-const PricingCard = ({ title, price, period, features, popular, link }) => (
+const PricingCard = ({ title, price, period, features, popular, link }: PricingCardProps) => (
   <div className={`pricing-card ${popular ? 'popular' : ''}`}>
     {popular && <div className="text-red uppercase font-bold" style={{ fontSize: '0.8rem', letterSpacing: '2px', marginBottom: '10px' }}>Empfehlung</div>}
     <h4 className="uppercase italic font-bold" style={{ fontSize: '1.5rem', marginBottom: '10px', color: 'white' }}>{title}</h4>
@@ -568,7 +604,7 @@ const PricingCard = ({ title, price, period, features, popular, link }) => (
 
 const Pricing = () => {
   // Funktion zum Generieren des WhatsApp-Links
-  const getWhatsAppLink = (paketName) => {
+  const getWhatsAppLink = (paketName: string) => {
     const text = `Hallo Christoph, ich interessiere mich für das Paket: ${paketName}. Bitte melde dich bei mir.`;
     return `https://api.whatsapp.com/send/?phone=4366488599040&text=${encodeURIComponent(text)}`;
   };
@@ -624,7 +660,7 @@ const Pricing = () => {
   );
 };
 
-const Contact = ({ onOpenLegal }) => {
+const Contact = ({ onOpenLegal }: ContactProps) => {
   return (
     <footer id="kontakt" className="bg-red" style={{ padding: '100px 0', color: 'white', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, rgba(220,38,38,0) 50%)', pointerEvents: 'none' }}></div>
@@ -669,9 +705,9 @@ const Contact = ({ onOpenLegal }) => {
 };
 
 const App = () => {
-  const [modalContent, setModalContent] = useState(null);
+  const [modalContent, setModalContent] = useState<string | null>(null); // explizite Typisierung
 
-  const openLegal = (type) => {
+  const openLegal = (type: keyof typeof LEGAL_TEXTS) => {
     setModalContent(LEGAL_TEXTS[type]);
   };
 
