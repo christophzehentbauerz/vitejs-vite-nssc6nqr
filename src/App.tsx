@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import React from 'react'; // Explizit für die JSX-Elemente beibehalten, da der Compiler/Linter hier unterschiedliche Anforderungen hat.
+import React from 'react'; // Explizit für JSX-Elemente beibehalten.
 
 // --- BILD KONFIGURATION ---
 const BILDER = {
@@ -432,7 +432,7 @@ const Navbar = () => {
           
           <div className="mobile-hide flex gap-8 items-center">
             <a href="#warum-wir" className="nav-link nav-highlight" style={{ border: '1px solid #dc2626', padding: '5px 15px', borderRadius: '5px' }}>Warum wir</a> 
-            {['Training', 'Preise', 'Kontakt'].map((item) => (
+            {['Training', 'Preise', 'Kontakt'].map((item: string) => (
               <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="nav-link">{item}</a>
             ))}
             <a href="#kontakt" className="btn btn-primary" style={{ padding: '8px 20px', fontSize: '0.8rem' }}>Starten <ArrowUpRight size={16} /></a>
@@ -444,7 +444,7 @@ const Navbar = () => {
         <div style={{ position: 'fixed', inset: 0, background: 'black', zIndex: 200, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2rem' }}>
           <button onClick={() => setIsOpen(false)} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'white' }}><XIcon size={40} /></button>
           <a key="Warum wir" href="#warum-wir" onClick={() => setIsOpen(false)} style={{ fontSize: '2rem', fontWeight: '900', color: '#dc2626', textDecoration: 'none', textTransform: 'uppercase', fontStyle: 'italic' }}>Warum wir</a>
-          {['Training', 'Preise', 'Kontakt'].map((item) => (
+          {['Training', 'Preise', 'Kontakt'].map((item: string) => (
             <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} onClick={() => setIsOpen(false)} style={{ fontSize: '2rem', fontWeight: '900', color: 'white', textDecoration: 'none', textTransform: 'uppercase', fontStyle: 'italic' }}>{item}</a>
           ))}
         </div>
@@ -456,7 +456,7 @@ const Navbar = () => {
 const Hero = () => {
   return (
     <section className="hero-section">
-      <SmartImage id="hero" className="hero-bg" alt="Gym" />
+      <SmartImage id="hero" className="hero-bg" alt="Gym" style={{}} /> {/* Added empty style prop to satisfy TS2741 */}
       <div className="hero-gradient"></div>
       <div className="container hero-content">
         <h1 className="uppercase italic font-black">DEINE <span className="text-red">STÄRKE.</span><br />UNSER ZIEL.</h1>
@@ -549,7 +549,7 @@ const BentoGrid = () => {
           
           {/* Card 2: Laufen */}
           <div className="card" style={{ gridRow: 'span 2' }}>
-            <SmartImage id="laufen" className="card-img" alt="Laufen" />
+            <SmartImage id="laufen" className="card-img" alt="Laufen" style={{}} /> {/* Added empty style prop to satisfy TS2741 */}
             <div className="card-overlay">
               <div className="text-red" style={{ marginBottom: '10px' }}><Activity size={40} /></div>
               <h4 className="uppercase italic font-black" style={{ fontSize: '2rem', margin: '0 0 10px 0', color: 'white' }}>Laufen</h4>
@@ -561,7 +561,7 @@ const BentoGrid = () => {
           
           {/* Card 3: Boxen */}
           <div className="card">
-            <SmartImage id="boxen" className="card-img" alt="Boxen" />
+            <SmartImage id="boxen" className="card-img" alt="Boxen" style={{}} /> {/* Added empty style prop to satisfy TS2741 */}
             <div className="card-overlay">
               <div className="text-red" style={{ marginBottom: '10px' }}><Zap size={40} /></div>
               <h4 className="uppercase italic font-black" style={{ fontSize: '1.8rem', margin: '0 0 10px 0', color: 'white' }}>Boxen</h4>
@@ -591,7 +591,7 @@ const PricingCard = ({ title, price, period, features, popular, link }: PricingC
       {period && <span style={{ color: '#9ca3af', marginLeft: '10px' }}>{period}</span>}
     </div>
     <div style={{ flexGrow: 1, marginBottom: '30px' }}>
-      {features.map((feat, i) => (
+      {features.map((feat: string, i: number) => (
         <div key={i} className="flex" style={{ gap: '10px', marginBottom: '10px', alignItems: 'start' }}>
           <div className="text-red" style={{ marginTop: '2px' }}><CheckCircle2 size={16} /></div>
           <span style={{ color: '#d1d5db', fontSize: '0.9rem', lineHeight: '1.4' }}>{feat}</span>
@@ -623,6 +623,7 @@ const Pricing = () => {
             period="/ Einheit" 
             features={["60-80 Min Krafttraining", "Kostenlose Körperanalyse", "Individueller Fokus", "100% Personal Training"]} 
             link={getWhatsAppLink("Einzeltraining")}
+            popular={false} // Added missing required prop
           />
           <PricingCard 
             title="10er Block" 
@@ -630,6 +631,7 @@ const Pricing = () => {
             popular={true} 
             features={["12 Monate gültig", "Flexibel einteilbar", "Volle Flexibilität", "Ideal für Regelmäßigkeit"]} 
             link={getWhatsAppLink("10er Block")}
+            period={""} // Added missing required prop
           />
           <PricingCard 
             title="Monats-Abo" 
@@ -637,6 +639,7 @@ const Pricing = () => {
             period="/ Monat" 
             features={["1 Training pro Monat", "WhatsApp Support inkl.", "Mindestlaufzeit 1 Jahr", "Für Dranbleiber"]} 
             link={getWhatsAppLink("Monats-Abo")}
+            popular={false} // Added missing required prop
           />
         </div>
         <div className="grid md-grid-2" style={{ gap: '30px', maxWidth: '800px', margin: '0 auto' }}>
@@ -646,6 +649,7 @@ const Pricing = () => {
             period="/ Einheit" 
             features={["60 Min im Freien", "Technik & Ausdauer", "Auch zu zweit möglich (+15€)", "Handschuhe vorhanden"]} 
             link={getWhatsAppLink("Boxen / Laufen")}
+            popular={false} // Added missing required prop
           />
           <PricingCard 
             title="Ernährung" 
@@ -653,6 +657,7 @@ const Pricing = () => {
             period="Pauschal" 
             features={["PDF Guide & Tipps", "Support nach Absprache", "Praktische Umsetzung", "Kein Verzicht - Balance"]} 
             link={getWhatsAppLink("Ernährung")}
+            popular={false} // Added missing required prop
           />
         </div>
       </div>
